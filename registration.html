@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitive Exam Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 380px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .success {
+      color: green;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Exam Registration</h2>
+    <form id="registrationForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+      <div id="nameError" class="error"></div>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required>
+      <div id="dobError" class="error"></div>
+
+      <label for="email">Email ID</label>
+      <input type="email" id="email" name="email" required>
+      <div id="emailError" class="error"></div>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="10-digit number" required>
+      <div id="phoneError" class="error"></div>
+
+      <label for="exam">Select Exam</label>
+      <select id="exam" name="exam" required>
+        <option value="">--Choose Exam--</option>
+        <option value="ssc">SSC</option>
+        <option value="bank">Banking</option>
+        <option value="railway">Railway</option>
+        <option value="gate">GATE</option>
+        <option value="other">Other</option>
+      </select>
+      <div id="examError" class="error"></div>
+
+      <button type="submit">Register</button>
+      <div id="successMessage" class="success"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop form from refreshing
+
+      let isValid = true;
+
+      // Get values
+      const name = document.getElementById("fullname").value.trim();
+      const dob = document.getElementById("dob").value;
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const exam = document.getElementById("exam").value;
+
+      // Clear errors
+      document.getElementById("nameError").innerText = "";
+      document.getElementById("dobError").innerText = "";
+      document.getElementById("emailError").innerText = "";
+      document.getElementById("phoneError").innerText = "";
+      document.getElementById("examError").innerText = "";
+      document.getElementById("successMessage").innerText = "";
+
+      // Validation
+      if (name === "") {
+        document.getElementById("nameError").innerText = "Full name is required";
+        isValid = false;
+      }
+      if (dob === "") {
+        document.getElementById("dobError").innerText = "Date of Birth is required";
+        isValid = false;
+      }
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        isValid = false;
+      }
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phone.match(phonePattern)) {
+        document.getElementById("phoneError").innerText = "Enter a valid 10-digit phone number";
+        isValid = false;
+      }
+      if (exam === "") {
+        document.getElementById("examError").innerText = "Please select an exam";
+        isValid = false;
+      }
+
+      // If valid, show success
+      if (isValid) {
+        document.getElementById("successMessage").innerText = "✅ Registration Successful!";
+        document.getElementById("registrationForm").reset();
+      }
+    });
+  </script>
+</body>
+</html>
